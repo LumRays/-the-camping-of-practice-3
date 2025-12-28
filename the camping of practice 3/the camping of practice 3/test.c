@@ -185,7 +185,7 @@ int main10()
 	return 0;
 }
 
-int main()
+int main11()
 {
 	int n = 0;
 	scanf("%d", &n);
@@ -212,6 +212,195 @@ int main()
 	else
 	{
 		printf("F\n");
+	}
+	return 0;
+}
+
+int max3(int a,int b,int c)
+{
+	int max = a > b ? a : b;
+	max = max > c ? max : c;
+	return max;
+}
+
+int main12()
+{
+	int a = 0;
+	int b = 0;
+	int c = 0;
+	scanf("%d %d %d", &a, &b, &c);
+	float ret = ((float)max3(a + b, b, c)) / (max3(a, b + c, c) + max3(a, b, b + c));
+	printf("%.2f\n", ret);
+	return 0;
+}
+
+int main13()
+{
+	int n = 0;
+	scanf("%d", &n);
+	int i = 0;
+	int arr[100] = { 0 };
+	int x = 0;
+	for (i = 0; i < n; i++)
+	{
+		scanf("%d", &arr[i]);
+	}
+	scanf("%d", &x);
+	int count = 0;
+	for (i = 0; i < n; i++)
+	{
+		if (arr[i] == x)
+		{
+			count++;
+		}
+	}
+	printf("%d\n", count);
+	return 0;
+}
+
+int main14()
+{
+	printf("printf(\"Hello world!\\n\");\n");
+	printf("cout << \"Hello world!\" << endl;\n");
+	return 0;
+}
+
+int main15()
+{
+	int i = 0;
+	int count = 0;
+	for (i = 100; i < 1000; i++)
+	{
+		int j = 0;
+		for (j = 2; j <= i - 1; j++)
+		{
+			if (i % j == 0)
+			{
+				break;
+			}
+		}
+		if (j == i)
+		{
+			count++;
+		}
+	}
+	printf("%d\n", count);
+	return 0;
+}
+
+int is_prime(int n)
+{
+	int j = 0;
+	for (j = 2; j <= n - 1; j++)
+	{
+		if (n % j == 0)
+		{
+			return 0;
+		}
+	}
+	return 1;
+}
+
+int main16()
+{
+	int i = 0;
+	int count = 0;
+	for (i = 100; i < 1000; i++)
+	{
+		int ret = is_prime(i);
+		if (ret == 1)
+		{
+			count++;
+		}
+	}
+	printf("%d\n", count);
+	return 0;
+}
+
+int main17()
+{
+	int n = 0;
+	scanf("%d", &n);
+	int arr[1001] = { 0 };
+	int m = 0;
+	int i = 0;
+	for (i = 0; i < n; i++)
+	{
+		scanf("%d", &m);
+		arr[m] = m;
+	}
+	int j = 0;
+	for (j = 0; j < 1001; j++)
+	{
+		if (arr[j] != 0)
+		{
+			printf("%d ", arr[j]);
+		}
+	}
+	return 0;
+}
+
+int main18()
+{
+	int n = 0;
+	scanf("%d", &n);
+	int arr[1000] = { 0 };
+	int i = 0;
+	for (i = 0; i < n; i++)
+	{
+		scanf("%d", &arr[i]);
+	}
+	//先进行冒泡排序
+	for (i = 0; i < n - 1; i++)
+	{
+		int j = 0;
+		for (j = 0; j < n - 1 - i; j++)
+		{
+			if (arr[j] > arr[j + 1])
+			{
+				int tmp = arr[j];
+				arr[j] = arr[j + 1];
+				arr[j + 1] = tmp;
+			}
+		}
+	}
+	//进行去重
+	for (i = 0; i < n - 1; i++)
+	{
+		if (arr[i] == arr[i + 1])
+		{
+			int k = 0;
+			for (k = i; k < n - 1; k++)
+			{
+				//把从i + 1下标往后的元素全部往前覆盖
+				arr[k] = arr[k + 1];
+			}
+			n--;
+			i--;
+		}
+	}
+	//打印最终数组内容
+	for (i = 0; i < n; i++)
+	{
+		printf("%d ", arr[i]);
+	}
+	return 0;
+}
+
+int main()
+{
+	double h = 0.0;
+	double w = 0.0;
+	double bmi = 0.0;
+	scanf("%lf %lf", &w, &h);
+	bmi = w / (h * h);
+	if (bmi >= 18.5 && bmi <= 23.9)
+	{
+		printf("Normal\n");
+	}
+	else
+	{
+		printf("Abnormal\n");
 	}
 	return 0;
 }
